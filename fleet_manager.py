@@ -31,3 +31,24 @@ class Robot(ABC):
     @abstractmethod
     def perform_task(self):
         pass
+
+class CleaningRobot(Robot):
+    def __init__(self, name, battery=100, dust_capacity=5):
+        # Call the base class __init__ to handle name, battery clamping, and population
+        super().__init__(name, battery)
+        self.dust_capacity = dust_capacity
+        
+    def perform_task(self):
+        cost = 15
+        self.battery -= cost
+        return f"{self.name} is sweeping the room. (-{cost}% battery)"
+
+class DroneRobot(Robot):
+    def __init__(self, name, battery=100, max_altitude=400):
+        super().__init__(name, battery)
+        self.max_altitude = max_altitude
+        
+    def perform_task(self):
+        cost = 25
+        self.battery -= cost
+        return f"{self.name} is recording aerial footage at {self.max_altitude}ft. (-{cost}% battery)"
